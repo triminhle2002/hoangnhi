@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b12" />
+    <title>Hoàng Nhi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" type="image/png" href="images/img1.jpg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lighter.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three/build/three.module.js",
+          "three/addons/controls/OrbitControls.js": "./three/examples/jsm/controls/OrbitControls.js",
+          "three/examples/jsm/loaders/FontLoader.js": "./three/examples/jsm/loaders/FontLoader.js",
+          "three/examples/jsm/geometries/TextGeometry.js": "./three/examples/jsm/geometries/TextGeometry.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="container"></div>
+    <div id="dark-overlay"></div>
+    <div id="info"></div>
+    <div class="grain"></div>
+    <main class="scene" id="lighter-scene">
+      <!-- <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p> -->
+      <h1>Hoàng Thị Phương Nhi<span></span></h1>
+      <p class="intro">Tặng Nhi chiếc bật lửa nè...</p>
+      <button class="lighter-button" id="ignite" aria-label="Bật chiếc bật lửa">
+        <span class="hint" id="hint">chạm để mở nắp</span>
+        <span class="lighter" id="lighter">
+          <span class="lid"></span><span class="hinge"></span
+          ><span class="spark-wheel"></span>
+          <span class="case"
+            ><span class="engraving">H.N.</span><span class="shine"></span
+          ></span>
+          <span class="flame-wrap"
+            ><span class="flame"></span><span class="flame-core"></span
+          ></span>
+        </span>
+      </button>
+      <section class="message" id="message" aria-live="polite">
+        <!-- <p class="line-one">Hôm ấy, em hỏianh có bật lửa không.</p>
+      <p class="line-two">Anh đã nói là không.</p>
+      <p class="line-three">Còn hôm nay, mình muốn gửi em một chút ánh sáng —<br>mong những ngày của em luôn ấm áp.</p>
+      <span class="sign">— Một người đã nhớ khoảnh khắc ấy ♡</span> -->
+      </section>
+      <!-- <p class="footer">made with a little thought, just for you</p> -->
+    </main>
+    <audio
+      id="background-music"
+      src="./background-music.mp3"
+      autoplay
+      loop
+      preload="auto"
+    ></audio>
+    <script>
+      (() => {
+        const music = document.getElementById("background-music");
+        if (!music) return;
+        music.volume = 0.72;
+        const startMusic = () => {
+          music.play().catch(() => {
+            /* Trình duyệt có thể chặn autoplay; thử lại khi người xem tương tác. */
+          });
+        };
+        startMusic();
+        window.addEventListener("pointerdown", startMusic, { once: true });
+        window.addEventListener("keydown", startMusic, { once: true });
+      })();
+    </script>
+    <script src="lighter.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
